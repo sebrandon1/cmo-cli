@@ -35,7 +35,7 @@ jobs:
           go-version-file: go.mod
 
       - name: Create Kubernetes cluster
-        uses: palmsoftware/quick-k8s@v1.0.13
+        uses: palmsoftware/quick-k8s@v1.0.14
         with:
           defaultNodeImage: kindest/node:${{ matrix.k8s-version }}
           numControlPlaneNodes: 1
