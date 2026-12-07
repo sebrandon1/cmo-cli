@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/cert-manager/cert-manager v1.21.3
-	github.com/sebrandon1/go-toolbox v0.1.2
+	github.com/sebrandon1/go-toolbox v0.1.4
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
 	golang.org/x/term v0.48.0
