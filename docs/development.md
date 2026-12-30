@@ -34,3 +34,9 @@ Two nightly workflows run without a repo change, so they also catch upstream dri
 - `nightly-ocp.yaml`: the e2e suite on OpenShift 4.20–4.22 via quick-ocp, plus the OLM upgrade
   when the `OCP_UPGRADE_FROM` repository variable names an older operator version. It needs the
   `CRC_PULL_SECRET` repository secret; without it the job is skipped with a notice.
+
+Both OpenShift workflows run `test/e2e/wait-for-catalog.sh` after the cluster is up. quick-ocp
+waits for ClusterOperators only, and the `redhat-operators` CatalogSource can take over 5 minutes
+to load its index after boot. The script waits up to 15 minutes for the catalog to report `READY`,
+restarts its pod once if it is still not ready after 8, and prints the catalog pod's events if it
+gives up.

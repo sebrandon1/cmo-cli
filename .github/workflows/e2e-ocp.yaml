@@ -82,6 +82,11 @@ jobs:
         env:
           OCP_PULL_SECRET: ${{ secrets.CRC_PULL_SECRET }}
 
+      # quick-ocp waits for ClusterOperators, not CatalogSources, and
+      # redhat-operators can take over 5 minutes to load its index after boot.
+      - name: Wait for the redhat-operators catalog
+        run: ./test/e2e/wait-for-catalog.sh redhat-operators openshift-marketplace
+
       - name: Check the cluster
         uses: nick-fields/retry@v4.0.0
         with:
@@ -105,6 +110,8 @@ jobs:
           ./cmo doctor || true
           oc get subscription,installplan,csv -n cert-manager-operator -o wide || true
           oc get catalogsource -n openshift-marketplace || true
+          oc get pods -n openshift-marketplace -o wide || true
+          oc get events -n openshift-marketplace --sort-by=.lastTimestamp | tail -30 || true
           oc get pods -n cert-manager-operator || true
           oc get pods -n cert-manager || true
           oc get certificates,certificaterequests,issuers,clusterissuers -A || true
