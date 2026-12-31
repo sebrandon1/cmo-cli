@@ -21,11 +21,11 @@ jobs:
         with:
           go-version-file: go.mod
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           args: --timeout=5m
       - name: golangci-lint (e2e build tag)
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           args: --timeout=5m --build-tags e2e ./test/e2e/...
 
